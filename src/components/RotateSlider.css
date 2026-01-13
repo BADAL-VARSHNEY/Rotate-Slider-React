@@ -1,0 +1,219 @@
+:root {
+  --duration: 2s;
+  --outer-delay: 0.2s;
+  --main-delay: 0.3s;
+  --ease: cubic-bezier(0.17, 0.67, 0.34, 0.99);
+  --image-size: 140vh;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  position: relative;
+  transform-origin: center center;
+}
+
+
+.slider-wrapper {
+  position: relative;
+}
+
+.controls {
+  position: absolute;
+  top: 12px;
+  width: -webkit-fill-available;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  pointer-events: none;
+}
+
+.controls button {
+  pointer-events: auto;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: normal;
+  transition: background 0.3s;
+}
+
+.controls button:first-child {
+  left: 30px;
+}
+
+.controls button:last-child {
+  right: 30px;
+}
+
+.controls button:hover {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: #eee;
+}
+
+.scene {
+  height: 80vh;
+  width: 95vh;
+  max-width: 90%;
+  margin: auto;
+  border-radius: 1rem;
+  box-shadow: 0 19px 38px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  position: relative;
+  /* cursor: pointer; */
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity var(--duration);
+}
+
+.slide[data-current="true"] {
+  opacity: 1;
+  --main-delay: 0.5s;
+}
+
+.slide:not([data-current="true"]) {
+  opacity: 0;
+}
+
+.image {
+  width: var(--image-size);
+  height: var(--image-size);
+  position: absolute;
+  overflow: hidden;
+}
+
+.background,
+.-clip {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+}
+
+.background::before {
+  content: "";
+  height: 100%;
+  width: 100%;
+  display: block;
+  background-image: var(--bg-image);
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  animation-duration: var(--duration);
+  animation-fill-mode: forwards;
+  animation-delay: var(--main-delay);
+}
+
+.-rounded {
+  border-radius: 100%;
+  overflow: hidden;
+}
+
+.-outer {
+  transform: scale(0.4);
+}
+
+.-outer .background {
+  transform: scale(2.5);
+}
+
+.-inner {
+  transform: scale(0.2);
+}
+
+.-inner .background {
+  transform: scale(5.05);
+}
+
+.slide[data-current="true"] .background::before {
+  animation-name: animate-in;
+}
+
+.slide:not([data-current="true"]) .background::before {
+  animation-name: animate-out;
+}
+
+.image:nth-child(2) .background::before {
+  animation-delay: var(--outer-delay);
+}
+
+.image:last-child .background::before {
+  animation-delay: 0s;
+}
+
+
+
+.slide {
+  --rotate-dir: 1;
+}
+
+.slide[data-direction="prev"] {
+  --rotate-dir: -1;
+}
+
+@keyframes animate-out {
+  from {
+    transform: rotateZ(0deg) scale(1);
+  }
+  to {
+    transform: rotateZ(calc(360deg * var(--rotate-dir))) scale(3);
+  }
+}
+
+@keyframes animate-in {
+  from {
+    transform: rotateZ(0deg) scale(3);
+  }
+  to {
+    transform: rotateZ(calc(360deg * var(--rotate-dir))) scale(1);
+  }
+}
+
+
+
+@media (max-width: 768px) {
+  :root {
+    --image-size: 120vw;
+  }
+
+  body {
+    height: auto;
+    padding: 1rem;
+  }
+
+  .scene {
+    width: 80vw;
+    height: 60vh;
+    max-width: 90%;
+    border-radius: 0.75rem;
+  }
+
+  .controls {
+    top: 8px;
+    padding: 0 0.75rem;
+  }
+
+  .controls button {
+    font-size: 12px;
+    /* padding: 0.4rem 0.8rem; */
+  }
+}
+
+
+
+
